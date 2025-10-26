@@ -1,0 +1,3 @@
+api:
+  image: adster283/ctf-helm-api:v0.0.5
+

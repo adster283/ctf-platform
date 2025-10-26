@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Admin Dashboard</h1>
+    <ul>
+        {% for challenge in challenges %}
+            <li>
+                <strong>{{ challenge.name }}</strong> |
+                Updated: {{ challenge.updated }} |
+                Status: {{ challenge.status }}
+                
+                <form action="{{ url_for('delete_challenge') }}" method="post" style="display:inline;">
+                    <input type="hidden" name="release_name" value="{{ challenge.name }}">
+                    <button type="submit">Delete</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+
+{% endblock %}

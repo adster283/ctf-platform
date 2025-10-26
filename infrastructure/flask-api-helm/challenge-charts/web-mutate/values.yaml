@@ -1,0 +1,9 @@
+kali:
+  image: adster283/custom-kali-box-vnc:v0.1
+  replicas: 1
+  port: 6901
+
+api:
+  image: adster283/challenge-ctf:v0.0.1
+  replicas: 1
+  port: 5000

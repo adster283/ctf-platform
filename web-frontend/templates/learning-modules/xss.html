@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1 class="title is-2">XSS Testing Cheat Sheet</h1>
+    
+    <div class="content">
+      <h3 class="title is-4 mt-5">1. Types of XSS</h3>
+      <ul>
+        <li><strong>Stored XSS:</strong> Input is saved and will still be shown after page reload (Persistant).</li>
+        <li><strong>Reflected XSS:</strong> Input is instantly displated and does not survive page reload.</li>
+        <li><strong>DOM XSS:</strong> Input is processed client side using JavaScript and never sent to the server.</li>
+      </ul>
+
+      <h3 class="title is-4 mt-5">2. Testing Techniques</h3>
+      <ul>
+        <li>Check if user input appears in HTML output unescaped (No HTML or Javascript tags filtered out).</li>
+        <li>Test  URLs, forms, or image tags with safe payloads.</li>
+        <li>Use special characters to see how the page handles them (quotes, brackets, etc.).</li>
+      </ul>
+
+      <h3 class="title is-4 mt-5">3. Tools for Discovery</h3>
+      <ul>
+        <li>Web scanners: Nessus, Burp Suite, ZAP</li>
+        <li>Open-source: XSStrike, XSSer, Brute XSS</li>
+        <li>Manual testing with safe payloads</li>
+      </ul>
+
+      <h3 class="title is-4 mt-5">4. Some basic POC payloads</h3>
+      <ul>
+        <li>
+          Print to console:
+          <pre><code>&lt;script&gt;console.log("Test XSS from the search bar of page XYZ\n".concat(document.domain).concat("\n").concat(window.origin))&lt;/script&gt;</code></pre>
+        </li>
+        <li>
+          Pop up alert:
+          <pre><code>&lt;script&gt;alert(document.domain.concat("\n").concat(window.origin))&lt;/script&gt;</code></pre>
+        </li>
+        <li>
+          Debug window:
+          <pre><code>&lt;script&gt;debugger;&lt;/script&gt;</code></pre>
+        </li>
+      </ul>
+
+      <h3 class="title is-4 mt-5">5. More indepth resources</h3>
+      <ul>
+        <li><a href="https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/XSS%20Injection#proof-of-concept">PayloadsAllTheThings</a></li>
+        <li><a href="https://book.hacktricks.wiki/en/pentesting-web/xss-cross-site-scripting/index.html">HackTricks</a></li>
+        <li><a href="https://owasp.org/www-community/attacks/xss/">OWASP</a></li>
+        <li><a href="https://portswigger.net/web-security/cross-site-scripting">PortSwigger</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

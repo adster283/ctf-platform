@@ -1,0 +1,5 @@
+apiVersion: v2
+name: challenge-api
+description: An API that allows for easy management of challenge containers
+version: 0.1.0
+appVersion: "1.0"

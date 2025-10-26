@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Vulnerable Flask App</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/bulma.min.css') }}"
+    />
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      main {
+        flex: 1;
+      }
+      .navbar {
+        min-height: 100px;
+        align-items: center;
+      }
+
+      .navbar-brand .navbar-item img {
+        max-height: 100px;
+        height: auto;
+        width: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+      <div class="navbar-brand">
+        <a class="navbar-item" href="https://bulma.io">
+          <img
+            src="{{ url_for('static', filename='images/logo.png') }}"
+            alt="CTF Platform Logo"
+            width="100"
+            height="100"
+          />
+        </a>
+
+        <a
+          role="button"
+          class="navbar-burger"
+          aria-label="menu"
+          aria-expanded="false"
+          data-target="navbarBasicExample"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <div id="navbarBasicExample" class="navbar-menu">
+        <div class="navbar-start">
+          <a class="navbar-item" href="/">Home</a>
+          <a class="navbar-item" href="{{ url_for('practice') }}">Practice</a>
+          <a class="navbar-item" href="{{ url_for('learn') }}">Learn</a>
+          <a class="navbar-item" href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+        </div>
+      </div>
+
+      <div class="navbar-end">
+        <div class="navbar-item">
+          <div class="buttons">
+            {% if session.user %}
+            <a href="/logout" class="button is-primary"
+              ><strong>Logout</strong></a
+            >
+            {% else %}
+            <a href="/login" class="button is-primary"
+              ><strong>Login</strong></a
+            >
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <div class="container">
+            <strong
+              >{% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+              <ul>
+                {% for category, message in messages %} {% if category ==
+                'error' %}
+                <li class="notification is-danger">{{ message }}</li>
+                {% elif category == 'success' %}
+                <li class="notification is-success">{{ message }}</li>
+                {% elif category == 'warning' %}
+                <li class="notification is-warning">{{ message }}</li>
+                {% endif %} {% endfor %}
+              </ul>
+              {% endif %} {% endwith %}</strong
+            >
+          </div>
+          {% block content %}{% endblock %}
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" style="height: 20px">
+      <div class="content has-text-centered">
+        <p>
+          The self-hosted CTF platform - Made with <strong>Flask</strong> and
+          <strong>Bulma</strong>. <br />
+          <a href="https://github.com/your-repo">GitHub</a> |
+          <a href="/report">Report a bug</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const burger = document.querySelector(".navbar-burger");
+        const menu = document.querySelector(`#${burger.dataset.target}`);
+
+        burger.addEventListener("click", () => {
+          burger.classList.toggle("is-active");
+          menu.classList.toggle("is-active");
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1 class="title is-2">SQL Injection (SQLi) Testing Cheat Sheet</h1>
+    
+    <div class="content">
+      <h3 class="title is-4 mt-5">1. Types of SQLi</h3>
+      <ul>
+        <li><strong>Error-based SQLi:</strong> Payloads that generate database errors to extract information.</li>
+        <li><strong>Union-based SQLi:</strong> Union statements retrieve information from other tables.</li>
+        <li><strong>Blind SQLi:</strong> No visible output, We deduce information from true/false responses or timing.</li>
+        <li><strong>Time-based Blind SQLi:</strong> Queries that use delays to extract information.</li>
+      </ul>
+
+      <h3 class="title is-4 mt-5">2. Testing Techniques</h3>
+      <ul>
+        <li>Try adding single quotes, double quotes, or comments (', ", --, #) to see if things break.</li>
+        <li>Check URL parameters, form fields, cookies, or headers.</li>
+        <li>Look for error messages, abnormal responses, or time delays.</li>
+      </ul>
+
+      <h3 class="title is-4 mt-5">3. Tools for Discovery</h3>
+      <ul>
+        <li>Web scanners: SQLMap, Burp Suite, OWASP ZAP</li>
+        <li>Browser extensions: HackBar, Tamper Data</li>
+        <li>Manual testing with safe payloads</li>
+      </ul>
+
+      <h3 class="title is-4 mt-5">4. Basic POC Payloads</h3>
+      <ul>
+        <li>Simple comment bypass: <pre><code>' OR '1'='1' -- </code></pre></li>
+        <li>Union select example: <pre><code>' UNION SELECT null, username, password FROM users -- </code></pre></li>
+        <li>Time-based blind: <pre><code>' OR IF(1=1,SLEEP(5),0) -- </code></pre></li>
+      </ul>
+
+      <h3 class="title is-4 mt-5">5. More in-depth resources</h3>
+      <ul>
+        <li><a href="https://owasp.org/www-community/attacks/SQL_Injection">OWASP</a></li>
+        <li><a href="https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/SQL%20Injection">PayloadsAllTheThings</a></li>
+        <li><a href="https://book.hacktricks.wiki/en/pentesting-web/sql-injection/index.html">HackTricks</a></li>
+        <li><a href="https://portswigger.net/web-security/learning-paths/sql-injection">PortSwigger</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

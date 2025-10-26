@@ -1,0 +1,32 @@
+{% extends "base.html" %} {% block content %}
+<section class="section">
+  <div class="container">
+    <h1 class="title is-3">Learning Modules</h1>
+    <p class="subtitle is-6">
+      Browse through materials covering common attacks, vulnerabilities, and
+      techniques.
+    </p>
+
+    <div class="content">
+      {% for module in modules %}
+      <div class="box">
+        <article class="media">
+          <div class="media-content">
+            <div class="content">
+              <p>
+                <strong>{{ module.title }}</strong>
+                <br />
+                {{ module.description }}
+              </p>
+            </div>
+          </div>
+          <div class="media-right">
+            <a href="learn/{{ module.url }}" class="button is-link is-light">View</a>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

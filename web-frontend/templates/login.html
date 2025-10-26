@@ -1,0 +1,52 @@
+{% extends "base.html" %} {% block content %}
+<div
+  class="is-flex is-justify-content-center is-align-items-center"
+  style="height: 60vh"
+>
+  <div>
+    <div class="content has-text-centered mb-5">
+      <h1 class="title is-4">Sign in</h1>
+    </div>
+    <form method="POST" action="/login">
+      <div class="field">
+        <p class="control has-icons-left has-icons-right">
+          <input
+            class="input"
+            type="text"
+            name="username"
+            placeholder="Username"
+          />
+          <span class="icon is-small is-left">
+            <i class="fas fa-envelope"></i>
+          </span>
+          <span class="icon is-small is-right">
+            <i class="fas fa-check"></i>
+          </span>
+        </p>
+      </div>
+      <div class="field">
+        <p class="control has-icons-left">
+          <input
+            class="input"
+            type="password"
+            name="password"
+            placeholder="Password"
+          />
+          <span class="icon is-small is-left">
+            <i class="fas fa-lock"></i>
+          </span>
+        </p>
+      </div>
+      <div class="field has-text-centered">
+        <p class="control">
+          <button class="button is-success">Login</button>
+        </p>
+      </div>
+      <div class="field has-text-centered">
+        Don't have an account?
+        <a href="/signup">Create account</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

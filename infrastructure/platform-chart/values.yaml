@@ -1,0 +1,5 @@
+frontend:
+  image: adster283/ctf-platform:v0.0.26
+  replicas: 1
+  ingressHost: ctf.local
+  port: 5000

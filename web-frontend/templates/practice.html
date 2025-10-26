@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+</br>
+
+<div class="columns is-multiline">
+  {% for challenge in challenges %}
+    <div class="column is-one-quarter">
+      <div class="card">
+        <div class="card-image">
+          <figure class="image is-4by3">
+            <img src="{{ challenge.image_url }}" alt="Challenge image" />
+          </figure>
+        </div>
+        <div class="card-content">
+          <div class="media">
+            <div class="media-content">
+              <p class="title is-4">{{ challenge.name }}</p>
+              <p class="subtitle is-6">{{ challenge.tagline }}</p>
+            </div>
+          </div>
+
+          <div class="content">
+            {{ challenge.description }}
+            <br />
+            <br />
+            <div class="content has-text-centered">
+              <a href="{{url_for('start_challenge', id=challenge.name)}}" class="button is-info">Start Challenge</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

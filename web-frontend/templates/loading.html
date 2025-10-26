@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Setting up your challenge...</title>
+        <script>
+            async function waitForChallenge(url){
+                for (let i = 0; i < 20; i ++){
+                    try{
+                        const result = await fetch(url, { method: 'HEAD'});
+                        if (result.ok){
+                            window.location.href = url;
+                            return;
+                        }
+                    } catch (e) {
+                        // we dont care about errors, but we need the catch
+                    }
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                }
+                document.getElementById("status").textContent = "Challenge has not started. Please refresh this page to check again.";
+            }
+
+
+            window.onload = () => {
+                waitForChallenge('{{ target_url }}');
+            };
+        </script>
+    </head>
+    <body>
+        <h1>Preparing your challenge...</h1>
+        <p id="status">Please wait while your challenge starts up.</p>
+    </body>
+</html>

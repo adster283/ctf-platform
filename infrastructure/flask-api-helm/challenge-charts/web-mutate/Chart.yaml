@@ -1,0 +1,5 @@
+apiVersion: v2
+name: web-mutate
+description: This chart deploys a mutating CTF web challenge
+version: 0.1.0
+appVersion: "1.0"
